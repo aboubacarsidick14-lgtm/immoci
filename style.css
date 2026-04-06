@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Publier une annonce – ImmoCI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="logo">Immo<span>CI</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="annonces.html" class="nav-link">Annonces</a>
+    <a href="#" class="nav-link">Connexion</a>
+    <a href="publier.html" class="btn-primary active">+ Publier</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Publier une annonce</h1>
+    <p>Renseignez les informations de votre logement — c'est gratuit !</p>
+  </div>
+</div>
+
+<div class="container publish-layout">
+  <form class="publish-form" id="publish-form" onsubmit="return submitAnnonce(event)">
+
+    <div class="form-section">
+      <h3 class="form-section-title">📋 Informations générales</h3>
+      <div class="form-group">
+        <label>Titre de l'annonce *</label>
+        <input type="text" name="titre" required placeholder="Ex: Belle villa 4 pièces avec jardin"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type de bien *</label>
+          <select name="type" required>
+            <option value="">Choisir...</option>
+            <option>Villa</option>
+            <option>Appartement</option>
+            <option>Studio</option>
+            <option>Duplex</option>
+            <option>Chambre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nombre de pièces</label>
+          <select name="pieces">
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea name="description" required rows="5" placeholder="Décrivez votre bien : état, équipements, points forts..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title">💰 Prix</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Loyer mensuel (FCFA) *</label>
+          <input type="number" name="prix" required min="0" placeholder="Ex: 150000"/>
+        </div>
+        <div class="form-group">
+          <label>Caution (FCFA)</label>
+          <input type="number" name="caution" placeholder="Ex: 300000"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title">📍 Localisation</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ville *</label>
+          <select name="ville" id="form-ville" required onchange="loadQuartiersForm()">
+            <option value="">Choisir une ville...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quartier *</label>
+          <select name="quartier" id="form-quartier" required>
+            <option value="">Choisir d'abord une ville</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Adresse précise (optionnel)</label>
+        <input type="text" name="adresse" placeholder="Ex: Rue des jardins, villa 12"/>
+      </div>
+      <div class="form-group">
+        <label>Lien Google Maps (optionnel)</label>
+        <input type="url" name="maps" placeholder="https://maps.google.com/..."/>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title">🖼️ Photos & Vidéos</h3>
+      <p class="form-hint">Ajoutez des liens vers vos photos (Google Drive, Dropbox, etc.) ou des vidéos YouTube.</p>
+      <div class="form-group">
+        <label>Lien photo 1 *</label>
+        <input type="url" name="photo1" placeholder="https://drive.google.com/..." required/>
+      </div>
+      <div class="form-group">
+        <label>Lien photo 2</label>
+        <input type="url" name="photo2" placeholder="https://drive.google.com/..."/>
+      </div>
+      <div class="form-group">
+        <label>Lien photo 3</label>
+        <input type="url" name="photo3" placeholder="https://drive.google.com/..."/>
+      </div>
+      <div class="form-group">
+        <label>Lien vidéo (YouTube, etc.)</label>
+        <input type="url" name="video" placeholder="https://youtube.com/..."/>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title">📞 Contact</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Téléphone *</label>
+          <input type="tel" name="tel" required placeholder="+225 07 00 00 00"/>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" name="whatsapp" placeholder="+225 07 00 00 00"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="votre@email.com"/>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title">✅ Équipements disponibles</h3>
+      <div class="checkboxes-grid">
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Climatisé"/> Climatisé</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Meublé"/> Meublé</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Gardien"/> Gardien</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Parking"/> Parking</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Piscine"/> Piscine</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Wi-Fi"/> Wi-Fi</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Eau 24h"/> Eau 24h</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Groupe électrogène"/> Groupe électrogène</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Balcon"/> Balcon</label>
+        <label class="checkbox-item"><input type="checkbox" name="eq" value="Jardin"/> Jardin</label>
+      </div>
+    </div>
+
+    <div class="form-submit-area">
+      <p class="form-terms">En publiant, vous acceptez que votre annonce soit visible par tous les visiteurs du site.</p>
+      <button type="submit" class="btn-primary large full">Publier mon annonce gratuitement</button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS MESSAGE -->
+  <div id="success-msg" style="display:none" class="success-box">
+    <div style="font-size:56px">🎉</div>
+    <h2>Annonce publiée avec succès !</h2>
+    <p>Votre annonce est maintenant visible par tous les visiteurs du site.</p>
+    <a href="annonces.html" class="btn-primary large">Voir les annonces</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom">© 2025 ImmoCI – <a href="index.html">Retour à l'accueil</a></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// Remplir villes
+const fv = document.getElementById('form-ville');
+CITIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.name; o.textContent=c.name; fv.appendChild(o); });
+
+function loadQuartiersForm(){
+  const ville = document.getElementById('form-ville').value;
+  const fq = document.getElementById('form-quartier');
+  fq.innerHTML='<option value="">Choisir un quartier...</option>';
+  if(ville){ const c=CITIES.find(x=>x.name===ville); if(c) c.quartiers.forEach(q=>{ const o=document.createElement('option'); o.value=q; o.textContent=q; fq.appendChild(o); }); }
+}
+
+function submitAnnonce(e){
+  e.preventDefault();
+  const form = document.getElementById('publish-form');
+  const data = new FormData(form);
+  const annonce = {};
+  for(let [k,v] of data.entries()){ annonce[k]=v; }
+  annonce.equipements = [...document.querySelectorAll('input[name="eq"]:checked')].map(x=>x.value);
+  annonce.date = new Date().toLocaleDateString('fr-FR');
+
+  // Sauvegarder dans localStorage
+  const annonces = JSON.parse(localStorage.getItem('annonces_immoci') || '[]');
+  annonce.id = Date.now();
+  annonces.push(annonce);
+  localStorage.setItem('annonces_immoci', JSON.stringify(annonces));
+
+  form.style.display='none';
+  document.getElementById('success-msg').style.display='block';
+  return false;
+}
+</script>
+</body>
+</html>

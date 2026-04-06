@@ -1,0 +1,113 @@
+// ============================================================
+// DATA.JS – Données ImmoCI (villes, quartiers, annonces)
+// ============================================================
+
+const CITIES = [
+  { name:"Abidjan",       icon:"🏙️", count:12, quartiers:["Cocody","Plateau","Yopougon","Marcory","Abobo","Koumassi","Treichville","Adjamé","Port-Bouet","Bingerville","Riviera","Deux-Plateaux"] },
+  { name:"Yamoussoukro",  icon:"🏛️", count:5,  quartiers:["Habitat","Dioulakro","Éléphant","Morofé","N'Zué Pokoukro","Centre"] },
+  { name:"Bouaké",        icon:"🏘️", count:7,  quartiers:["Air France","Sokoura","Koko","Belleville","Broukro","Nimbo"] },
+  { name:"San-Pédro",     icon:"⚓",  count:4,  quartiers:["Bardo","Cité","San-Pedro Centre","Réserve","Grand-Béréby"] },
+  { name:"Korhogo",       icon:"🌿", count:3,  quartiers:["Residential","Commerce","Koko","Soba","N'Gokro"] },
+  { name:"Daloa",         icon:"🏡", count:3,  quartiers:["Centre","Tazibouo","Orly","Lobia","Gbéléban"] },
+  { name:"Man",           icon:"⛰️", count:2,  quartiers:["Centre","Domoraud","Gbapleu"] },
+  { name:"Abengourou",    icon:"🌴", count:2,  quartiers:["Centre","Assikasso","Apprompronou"] },
+];
+
+const LISTINGS = [
+  {
+    id:1, title:"Villa 4 pièces avec jardin",
+    city:"Abidjan", quartier:"Cocody", price:"350 000", type:"Villa", rooms:4,
+    tags:["Gardien","Climatisé","Parking","Jardin"],
+    description:"Superbe villa de 4 pièces dans un quartier résidentiel calme de Cocody. Grande cour, parking, eau et électricité permanents.",
+    contact:"+225 07 12 34 56", whatsapp:"+225 07 12 34 56",
+    photo:"🏠", date:"12/01/2025"
+  },
+  {
+    id:2, title:"Appartement moderne F3",
+    city:"Abidjan", quartier:"Plateau", price:"280 000", type:"Appartement", rooms:3,
+    tags:["Sécurisé","Eau 24h","Électricité","Balcon"],
+    description:"Bel appartement F3 au cœur du Plateau. Immeuble sécurisé, ascenseur, vue dégagée.",
+    contact:"+225 05 98 76 54", whatsapp:"+225 05 98 76 54",
+    photo:"🏢", date:"15/01/2025"
+  },
+  {
+    id:3, title:"Studio meublé centre-ville",
+    city:"Abidjan", quartier:"Treichville", price:"120 000", type:"Studio", rooms:1,
+    tags:["Meublé","Wi-Fi","Climatisé"],
+    description:"Studio entièrement meublé, idéal pour étudiant ou jeune professionnel. Wi-Fi inclus.",
+    contact:"+225 01 23 45 67", whatsapp:"",
+    photo:"🏠", date:"18/01/2025"
+  },
+  {
+    id:4, title:"Grande villa avec piscine",
+    city:"Abidjan", quartier:"Cocody", price:"650 000", type:"Villa", rooms:6,
+    tags:["Piscine","Gardien","Double garage","Climatisé"],
+    description:"Villa de prestige de 6 pièces avec piscine privée, double garage, jardin paysager. Idéale pour famille ou expat.",
+    contact:"+225 07 45 67 89", whatsapp:"+225 07 45 67 89",
+    photo:"🏡", date:"20/01/2025"
+  },
+  {
+    id:5, title:"Appartement 3 pièces calme",
+    city:"Yamoussoukro", quartier:"Habitat", price:"150 000", type:"Appartement", rooms:3,
+    tags:["Calme","Jardin","Eau"],
+    description:"Appartement bien entretenu dans le quartier Habitat. Proche du marché et des écoles.",
+    contact:"+225 08 11 22 33", whatsapp:"+225 08 11 22 33",
+    photo:"🏢", date:"22/01/2025"
+  },
+  {
+    id:6, title:"Villa familiale 5 pièces",
+    city:"Bouaké", quartier:"Air France", price:"220 000", type:"Villa", rooms:5,
+    tags:["Spacieux","Gardien","Groupe électrogène"],
+    description:"Grande villa familiale dans le quartier Air France. Groupe électrogène, gardien, grande cour.",
+    contact:"+225 09 55 66 77", whatsapp:"+225 09 55 66 77",
+    photo:"🏠", date:"25/01/2025"
+  },
+  {
+    id:7, title:"Studio propre et lumineux",
+    city:"San-Pédro", quartier:"Bardo", price:"90 000", type:"Studio", rooms:1,
+    tags:["Lumineux","Meublé"],
+    description:"Studio propre, lumineux et bien situé dans le quartier Bardo. Idéal pour étudiant.",
+    contact:"+225 07 88 99 00", whatsapp:"",
+    photo:"🏠", date:"28/01/2025"
+  },
+  {
+    id:8, title:"Duplex moderne Yopougon",
+    city:"Abidjan", quartier:"Yopougon", price:"200 000", type:"Appartement", rooms:4,
+    tags:["Duplex","Balcon","Sécurisé"],
+    description:"Beau duplex de 4 pièces à Yopougon. Balcon, sécurité 24h, eau et électricité.",
+    contact:"+225 05 44 55 66", whatsapp:"+225 05 44 55 66",
+    photo:"🏢", date:"01/02/2025"
+  },
+  {
+    id:9, title:"Villa Riviera 3 pièces",
+    city:"Abidjan", quartier:"Riviera", price:"400 000", type:"Villa", rooms:3,
+    tags:["Climatisé","Gardien","Parking","Wi-Fi"],
+    description:"Villa moderne 3 pièces à la Riviera. Toutes commodités, quartier résidentiel.",
+    contact:"+225 07 33 44 55", whatsapp:"+225 07 33 44 55",
+    photo:"🏡", date:"03/02/2025"
+  },
+  {
+    id:10, title:"Appartement F2 Marcory",
+    city:"Abidjan", quartier:"Marcory", price:"130 000", type:"Appartement", rooms:2,
+    tags:["Calme","Eau 24h"],
+    description:"Appartement F2 calme et bien entretenu à Marcory. Proche de toutes commodités.",
+    contact:"+225 05 22 33 44", whatsapp:"",
+    photo:"🏢", date:"05/02/2025"
+  },
+  {
+    id:11, title:"Villa 4 pièces Korhogo",
+    city:"Korhogo", quartier:"Residential", price:"180 000", type:"Villa", rooms:4,
+    tags:["Spacieux","Jardin","Parking"],
+    description:"Grande villa à Korhogo avec beau jardin. Idéale pour famille nombreuse.",
+    contact:"+225 08 66 77 88", whatsapp:"+225 08 66 77 88",
+    photo:"🏠", date:"08/02/2025"
+  },
+  {
+    id:12, title:"Studio Deux-Plateaux",
+    city:"Abidjan", quartier:"Deux-Plateaux", price:"170 000", type:"Studio", rooms:1,
+    tags:["Meublé","Climatisé","Wi-Fi","Sécurisé"],
+    description:"Studio haut de gamme meublé aux Deux-Plateaux. Résidence sécurisée, tout inclus.",
+    contact:"+225 07 99 00 11", whatsapp:"+225 07 99 00 11",
+    photo:"🏠", date:"10/02/2025"
+  },
+];

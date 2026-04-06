@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ImmoCI – Location en Côte d'Ivoire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="logo">Immo<span>CI</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Accueil</a>
+    <a href="annonces.html" class="nav-link">Annonces</a>
+    <a href="#" class="nav-link" id="nav-auth-link">Connexion</a>
+    <a href="publier.html" class="btn-primary" id="nav-publish-btn">+ Publier</a>
+  </div>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="annonces.html">Annonces</a>
+  <a href="#">Connexion</a>
+  <a href="publier.html">+ Publier</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Côte d'Ivoire</p>
+    <h1>Trouvez votre <em>maison</em><br/>en toute simplicité</h1>
+    <p class="hero-sub">Des milliers de maisons, villas et appartements à louer partout en Côte d'Ivoire.</p>
+    <div class="search-box">
+      <input type="text" id="hero-search" placeholder="Ville, quartier, type de bien..."/>
+      <button onclick="heroSearch()">Rechercher</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n" id="stat-annonces">0</span><span>Annonces</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-n" id="stat-villes">0</span><span>Villes</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-n" id="stat-proprio">0</span><span>Propriétaires</span></div>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <div class="hero-card floating">
+      <div class="hcard-img">🏡</div>
+      <div class="hcard-body">
+        <div class="hcard-title">Villa Cocody</div>
+        <div class="hcard-price">350 000 FCFA/mois</div>
+        <div class="hcard-loc">📍 Cocody, Abidjan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLES -->
+<section class="section" id="villes">
+  <div class="container">
+    <div class="section-header">
+      <h2>Explorer par ville</h2>
+      <p>Sélectionnez une ville pour découvrir les logements disponibles</p>
+    </div>
+    <div class="cities-grid" id="cities-grid"></div>
+  </div>
+</section>
+
+<!-- ANNONCES RECENTES -->
+<section class="section bg-light" id="recentes">
+  <div class="container">
+    <div class="section-header">
+      <h2>Annonces récentes</h2>
+      <a href="annonces.html" class="see-all">Voir toutes les annonces →</a>
+    </div>
+    <div class="listings-grid" id="home-listings"></div>
+  </div>
+</section>
+
+<!-- COMMENT CA MARCHE -->
+<section class="section" id="comment">
+  <div class="container">
+    <div class="section-header"><h2>Comment ça marche ?</h2></div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>Cherchez</h3>
+        <p>Sélectionnez votre ville et votre quartier pour trouver les logements disponibles.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">📞</div>
+        <h3>Contactez</h3>
+        <p>Contactez directement le propriétaire par téléphone ou WhatsApp.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🏠</div>
+        <h3>Emménagez</h3>
+        <p>Visitez le logement et concluez votre accord directement avec le propriétaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA PUBLIER -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Vous avez un logement à louer ?</h2>
+    <p>Publiez votre annonce gratuitement et touchez des milliers de locataires potentiels.</p>
+    <a href="publier.html" class="btn-primary large">Publier une annonce gratuite</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Immo<span>CI</span></div>
+      <p>La plateforme de location immobilière de référence en Côte d'Ivoire.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="annonces.html">Annonces</a>
+      <a href="publier.html">Publier</a>
+    </div>
+    <div class="footer-links">
+      <h4>Villes</h4>
+      <a href="annonces.html?ville=Abidjan">Abidjan</a>
+      <a href="annonces.html?ville=Yamoussoukro">Yamoussoukro</a>
+      <a href="annonces.html?ville=Bouaké">Bouaké</a>
+      <a href="annonces.html?ville=San-Pédro">San-Pédro</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <a href="mailto:contact@immoci.ci">contact@immoci.ci</a>
+      <a href="tel:+22507000000">+225 07 00 00 00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 ImmoCI. Tous droits réservés.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// Hero stats counter animation
+function animateCount(id, target) {
+  let n = 0; const step = Math.ceil(target/60);
+  const iv = setInterval(()=>{ n = Math.min(n+step, target);
+    document.getElementById(id).textContent = n; if(n>=target) clearInterval(iv); }, 25);
+}
+animateCount('stat-annonces', LISTINGS.length);
+animateCount('stat-villes', CITIES.length);
+animateCount('stat-proprio', Math.floor(LISTINGS.length * 0.8));
+
+// Render cities
+const cg = document.getElementById('cities-grid');
+cg.innerHTML = CITIES.map(c=>`
+  <a href="annonces.html?ville=${encodeURIComponent(c.name)}" class="city-card">
+    <div class="city-emoji">${c.icon}</div>
+    <div class="city-name">${c.name}</div>
+    <div class="city-count">${c.count} annonces</div>
+  </a>`).join('');
+
+// Render recent listings (first 6)
+const hl = document.getElementById('home-listings');
+hl.innerHTML = LISTINGS.slice(0,6).map(l=>listingCard(l)).join('');
+
+function heroSearch(){
+  const q = document.getElementById('hero-search').value;
+  window.location.href = 'annonces.html?q=' + encodeURIComponent(q);
+}
+document.getElementById('hero-search').addEventListener('keydown', e=>{ if(e.key==='Enter') heroSearch(); });
+</script>
+</body>
+</html>

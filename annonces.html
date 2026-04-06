@@ -1,0 +1,77 @@
+# 🏠 ImmoCI – Guide de déploiement
+
+## Structure des fichiers
+
+```
+ImmoCI/
+├── index.html      ← Page d'accueil
+├── annonces.html   ← Liste des annonces avec filtres
+├── publier.html    ← Formulaire de publication
+├── style.css       ← Design complet
+├── app.js          ← Fonctions partagées
+├── data.js         ← Vos données (villes, annonces)
+└── README.md       ← Ce fichier
+```
+
+---
+
+## 🚀 Mise en ligne GRATUITE en 5 minutes
+
+### Étape 1 – Créer un compte GitHub
+1. Allez sur https://github.com
+2. Cliquez "Sign up" et créez un compte gratuit
+
+### Étape 2 – Créer un dépôt
+1. Cliquez sur "New repository"
+2. Nommez-le : `immoci`
+3. Cochez "Public"
+4. Cliquez "Create repository"
+
+### Étape 3 – Uploader les fichiers
+1. Sur la page de votre dépôt, cliquez "Add file" → "Upload files"
+2. Glissez-déposez TOUS les fichiers du dossier ImmoCI
+3. Cliquez "Commit changes"
+
+### Étape 4 – Déployer sur Netlify (gratuit)
+1. Allez sur https://netlify.com
+2. Cliquez "Sign up" → "Sign up with GitHub"
+3. Cliquez "Add new site" → "Import an existing project"
+4. Choisissez GitHub → sélectionnez `immoci`
+5. Cliquez "Deploy site"
+
+✅ Votre site sera en ligne en 2 minutes à une adresse comme :
+`https://immoci-votrenom.netlify.app`
+
+---
+
+## 📝 Personnaliser les données
+
+### Ajouter une ville dans `data.js` :
+```js
+{ name:"Gagnoa", icon:"🌳", count:0, quartiers:["Centre","Diida","Ouragahio"] },
+```
+
+### Ajouter une annonce dans `data.js` :
+```js
+{
+  id:13, title:"Appartement 2 pièces",
+  city:"Gagnoa", quartier:"Centre", price:"100 000", type:"Appartement", rooms:2,
+  tags:["Eau","Électricité"],
+  description:"Bel appartement...",
+  contact:"+225 07 XX XX XX", whatsapp:"+225 07 XX XX XX",
+  photo:"🏢", date:"01/03/2025"
+},
+```
+
+---
+
+## 🔮 Prochaines améliorations possibles
+- Base de données Supabase (annonces permanentes sans toucher au code)
+- Upload de vraies photos
+- Système de compte propriétaire
+- Carte Google Maps intégrée
+- Notifications par SMS
+
+---
+
+*Site créé avec ImmoCI – La plateforme de location en Côte d'Ivoire*
